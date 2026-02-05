@@ -1,0 +1,13 @@
+Frontend Developer
+
+We are looking for a Frontend Developer to join our product team.
+
+Requirements:
+- Strong proficiency in HTML5, CSS3, and JavaScript (ES6+). Experience with React or Vue.js.
+- Understanding of responsive design and web accessibility (a11y).
+- Familiarity with REST APIs and integrating with backend services.
+- Version control with Git. Experience with CI/CD pipelines.
+- Good communication and teamwork. Agile/Scrum experience.
+- Nice to have: TypeScript, testing (Jest, unit tests), Node.js.
+
+You will work on building and maintaining our web application, collaborating with designers and backend developers.

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CurricuLens – Skill Gap Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav">
+      <a href="/" class="nav-link nav-link-active">Institution Mode</a>
+      <a href="/student" class="nav-link">Student Mode</a>
+    </nav>
+    <h1>CurricuLens</h1>
+    <p class="tagline">Curriculum vs industry role skill gap analysis for QA/QE decision support</p>
+  </header>
+
+  <main class="main">
+    <section class="inputs">
+      <div class="panel curriculum-panel">
+        <h2>Upload / Paste Curriculum</h2>
+        <p class="hint">Curriculum input only. Upload a file or paste text below.</p>
+        <div class="actions">
+          <label class="file-label">
+            <input type="file" id="curriculumFile" accept=".txt,.md,.pdf" aria-label="Upload curriculum file">
+            Upload file
+          </label>
+          <button type="button" id="loadSampleCurriculum" class="btn btn-secondary">Load sample curriculum</button>
+        </div>
+        <textarea id="curriculumText" rows="8" placeholder="Paste or type curriculum document text here…" aria-label="Curriculum text"></textarea>
+      </div>
+
+      <div class="panel role-panel">
+        <h2>Upload / Paste Industry Role Description</h2>
+        <p class="hint">Industry role input only. Upload a file or paste job description below.</p>
+        <input type="text" id="roleTitle" placeholder="Role title (e.g. Frontend Developer)" class="role-title" aria-label="Role title">
+        <div class="actions">
+          <label class="file-label">
+            <input type="file" id="roleFile" accept=".txt,.md,.pdf" aria-label="Upload industry role file">
+            Upload file
+          </label>
+          <button type="button" id="loadSampleRole" class="btn btn-secondary">Load sample role</button>
+        </div>
+        <textarea id="roleText" rows="8" placeholder="Paste or type industry role description here…" aria-label="Industry role description text"></textarea>
+      </div>
+    </section>
+
+    <section class="run-section">
+      <button type="button" id="runAnalysis" class="btn btn-primary">Run skill gap analysis</button>
+      <span id="statusMessage" class="status-message" aria-live="polite"></span>
+    </section>
+
+    <section class="results" id="resultsSection" aria-label="Analysis results" hidden>
+      <h2>Results</h2>
+      <p class="role-label">Role: <strong id="resultRoleName"></strong></p>
+      <div class="table-wrap">
+        <table class="results-table" id="resultsTable">
+          <thead>
+            <tr>
+              <th>Skill</th>
+              <th>Curriculum coverage</th>
+              <th>Industry requirement</th>
+              <th>Gap status</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Evidence section (institution mode) – informational only -->
+    <section class="insights-section insights-evidence" id="evidenceSection" aria-label="Interview evidence" hidden>
+      <div class="panel">
+        <h2>Evidence from Interview Trends</h2>
+        <p class="hint">
+          Based on aggregated interview data and current technology trends. Evidence derived using NLP (natural)
+          and stored in MongoDB.
+        </p>
+        <div class="insights-grid" id="evidenceCards" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Suggestions section (institution mode) – rule-based, explainable -->
+    <section class="insights-section insights-suggestions" id="suggestionsSection" aria-label="Skill progression guidance" hidden>
+      <div class="panel">
+        <h2>Skill Progression Guidance</h2>
+        <p class="hint">
+          Recommended next topics grounded in interview trend evidence and current top technologies. Rule-based
+          skill progression only – no predictions or placement guarantees.
+        </p>
+        <div class="insights-grid" id="suggestionCards" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>CurricuLens – Explainable decision support for curriculum QA/QE. No ML; rule-based analysis only.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

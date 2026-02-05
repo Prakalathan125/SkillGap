@@ -1,0 +1,348 @@
+/* CurricuLens – Clean, professional card-based UI. No animations. */
+
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --secondary: #64748b;
+  --covered: #15803d;
+  --covered-bg: #dcfce7;
+  --partial: #a16207;
+  --partial-bg: #fef9c3;
+  --missing: #b91c1c;
+  --missing-bg: #fee2e2;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --card-radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.header {
+  background: var(--surface);
+  padding: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+
+.nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.nav-link {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+  background: var(--bg);
+}
+
+.nav-link-active {
+  color: var(--primary);
+  background: var(--bg);
+}
+
+.header h1 {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.75rem;
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.inputs-single {
+  grid-template-columns: 1fr;
+}
+
+.inputs-single .student-panel {
+  grid-column: 1;
+}
+
+@media (max-width: 720px) {
+  .inputs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--card-shadow);
+}
+
+.panel h2 {
+  margin: 0 0 0.4rem 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.hint {
+  margin: 0 0 1rem 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.actions {
+  margin-bottom: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.file-label {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.9rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.file-label:hover {
+  background: var(--border);
+}
+
+.file-label input {
+  display: none;
+}
+
+.role-title,
+.role-select {
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 0.85rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.select-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+textarea {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  resize: vertical;
+  background: var(--surface);
+}
+
+.run-section {
+  margin-top: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.65rem 1.35rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg);
+  border-color: var(--secondary);
+}
+
+.status-message {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.status-message.error {
+  color: var(--missing);
+}
+
+.results {
+  margin-top: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--card-shadow);
+}
+
+.results h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.role-label {
+  margin: 0 0 1.1rem 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.role-label strong {
+  color: var(--text);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.results-table th,
+.results-table td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.results-table th {
+  font-weight: 600;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.results-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.results-table tbody tr.gap-row-covered {
+  background: var(--covered-bg);
+}
+
+.results-table tbody tr.gap-row-partial {
+  background: var(--partial-bg);
+}
+
+.results-table tbody tr.gap-row-missing {
+  background: var(--missing-bg);
+}
+
+.gap-covered {
+  color: var(--covered);
+  font-weight: 600;
+}
+
+.gap-partial {
+  color: var(--partial);
+  font-weight: 600;
+}
+
+.gap-missing {
+  color: var(--missing);
+  font-weight: 600;
+}
+
+/* Status badges (product-style, still lightweight) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badge-covered {
+  color: var(--covered);
+  background: var(--covered-bg);
+  border-color: rgba(21, 128, 61, 0.25);
+}
+
+.badge-partial {
+  color: var(--partial);
+  background: var(--partial-bg);
+  border-color: rgba(161, 98, 7, 0.25);
+}
+
+.badge-missing {
+  color: var(--missing);
+  background: var(--missing-bg);
+  border-color: rgba(185, 28, 28, 0.25);
+}
+
+.footer {
+  margin-top: 2.5rem;
+  padding: 1.1rem 1.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}

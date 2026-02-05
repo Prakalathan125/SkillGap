@@ -1,0 +1,14 @@
+BSc Computer Science – Year 2 Curriculum
+
+Core Modules:
+- Programming: Java and Python. Object-oriented design, data structures (lists, trees, hash tables). Introduction to algorithms and complexity.
+- Web Development: HTML, CSS, and JavaScript. Client-side scripting, DOM manipulation. Basic responsive design and accessibility (WCAG).
+- Databases: Relational databases and SQL. Data modeling, normalization, ER diagrams. MySQL and PostgreSQL.
+- Software Engineering: Version control with Git. Agile and Scrum. Unit testing and integration testing. REST APIs and API design.
+- Operating Systems: Linux basics, shell scripting, process management.
+
+Optional:
+- Introduction to Node.js and server-side JavaScript.
+- Data science with Python (pandas, visualization).
+
+Learning outcomes: Students will be able to build web applications using HTML, CSS, JavaScript; query and model data with SQL; use Git for version control; participate in agile teams; write and run tests. Problem solving and teamwork are emphasized throughout.
