@@ -45,15 +45,11 @@ app.get('/student', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'frontend', 'student.html'));
 });
 
-async function startServer(port) {
-  try {
-    await connectMongo();
-    console.log('Connected to MongoDB');
-  } catch (err) {
-    console.error('MongoDB connection failed:', err.message || err);
-  }
-
-  const server = app.listen(port, () => {
+function startServer(port) {
+  // Express 5 also calls this callback with the error when listen fails,
+  // so only log success when there is no error.
+  const server = app.listen(port, (err) => {
+    if (err) return;
     console.log(`CurricuLens API running at http://localhost:${port}`);
   });
   server.on('error', (err) => {
@@ -65,5 +61,11 @@ async function startServer(port) {
     }
   });
 }
+
+// Connect to MongoDB in the background so routes that don't need it
+// (curriculum, role, analysis, student, PDF) are available right away.
+connectMongo()
+  .then(() => console.log('Connected to MongoDB'))
+  .catch((err) => console.error('MongoDB connection failed:', err.message || err));
 
 startServer(PORT);
