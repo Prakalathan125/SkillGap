@@ -3,9 +3,12 @@
  * REST API for curriculum vs industry role skill gap analysis.
  */
 
+const path = require('path');
+// Load backend/.env before anything reads process.env (e.g. db/mongo.js).
+require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
+
 const express = require('express');
 const cors = require('cors');
-const path = require('path');
 const { connectMongo } = require('./db/mongo');
 
 const curriculumRoutes = require('./routes/curriculum');
