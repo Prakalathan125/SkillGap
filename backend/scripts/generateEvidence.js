@@ -4,6 +4,9 @@
  * Set REFRESH=1 to regenerate even when a snapshot exists for that mode+role.
  */
 
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '..', '.env'), quiet: true });
+
 const { connectMongo } = require('../db/mongo');
 const { generateEvidenceSnapshotsForAllRoles } = require('../services/evidenceService');
 
