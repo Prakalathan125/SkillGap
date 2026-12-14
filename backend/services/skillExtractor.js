@@ -63,7 +63,7 @@ function extractSkills(text, opts = {}) {
     }
     if (found.has(canonical)) continue;
     for (const ng of ngrams) {
-      if (checkVariants.some((v) => ng === v || ng.includes(v))) {
+      if (checkVariants.some((v) => ng === v || matchWholeWord(ng, v))) {
         found.add(canonical);
         break;
       }
