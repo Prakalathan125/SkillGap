@@ -23,11 +23,13 @@ function normalizeToCanonical(variant) {
 
 /**
  * Match variant as whole word in text (avoid "ts" matching inside "lists").
+ * Uses lookarounds instead of \b so variants that start or end with a
+ * symbol (e.g. "c#", ".net") can still match.
  */
 function matchWholeWord(text, variant) {
   if (!variant || !text) return false;
   const escaped = variant.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp('\\b' + escaped + '\\b', 'i');
+  const re = new RegExp('(?<!\\w)' + escaped + '(?!\\w)', 'i');
   return re.test(text);
 }
 
